@@ -10,9 +10,9 @@ loan_data = pd.read_csv(r'E:\Clouds\Microsoft\Younus\OneDrive - MSFT\Portfolio\F
 # loan_data.info()
 
 # Display particular columns from the DataFrame using indexing
-# Credit_line= loan_data['earliest_cr_line']
-# print(Credit_line)
+Credit_line= loan_data['earliest_cr_line']
+print(Credit_line)
 
 # using iloc to select the 'earliest_cr_line' column by its index position
 earliest_credit_line = loan_data.iloc[:, 26]  # Assuming 'earliest_cr   line' is the 26th column (index 26)       
-print(earliest_credit_line)
+# print(earliest_credit_line)
