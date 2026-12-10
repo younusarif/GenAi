@@ -64,6 +64,10 @@ def my_practice_commands():
     # Get particlar columns from the DataFrame using indexing
     loan_data[['emp_length']]
 
+
+
+    #
+
 # Call the function to execute the practice commands 
 if __name__ == "__main__":
     my_practice_commands()  

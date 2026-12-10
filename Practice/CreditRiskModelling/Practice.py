@@ -5,4 +5,10 @@ import pandas as pd
 pd.set_option('display.max_rows', None)
 
 from LoanRajat import loan_data
-print(loan_data.head(5))  # Display the first few rows of the DataFrame
+# print(loan_data.head(5))  # Display the first few rows of the DataFrame
+
+# loan_data.info()  
+
+# to_datetime() function is used to convert the 'earliest_cr_line' column to datetime format    
+loan_data['earliest_cr_line_date'] = pd.to_datetime(loan_data['earliest_cr_line'], format='%b-%Y', errors='coerce') # Convert to datetime format, coercing errors to NaT
+print(loan_data[['earliest_cr_line', 'earliest_cr_line_date']])  # Display the original and converted columns   
