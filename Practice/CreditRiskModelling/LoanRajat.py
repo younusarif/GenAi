@@ -64,7 +64,14 @@ def my_practice_commands():
     # Get particlar columns from the DataFrame using indexing
     loan_data[['emp_length']]
 
-
+    # to_datetime() function is used to convert the 'earliest_cr_line' column to datetime format    
+    # Convert to datetime format, coercing errors to NaT
+    loan_data['earliest_cr_line_date'] = pd.to_datetime(
+        loan_data['earliest_cr_line'], 
+        format='%b-%y', 
+        errors='coerce'
+        ) 
+    print(loan_data[['earliest_cr_line', 'earliest_cr_line_date']])  # Display the original and converted columns   
 
     #
 
