@@ -65,15 +65,35 @@ def my_practice_commands():
     loan_data[['emp_length']]
 
     # to_datetime() function is used to convert the 'earliest_cr_line' column to datetime format    
-    # Convert to datetime format, coercing errors to NaT
+  
     loan_data['earliest_cr_line_date'] = pd.to_datetime(
+        # The 'earliest_cr_line' column is being converted to datetime format 
         loan_data['earliest_cr_line'], 
+
+        # The format of the date in the 'earliest_cr_line' column is specified as '%b-%y', 
+        # which means that the date is in the format of abbreviated month name followed by a two-digit year 
+        # e.g., 'Jan-20' for January 2020).
         format='%b-%y', 
+        
+        # errors='coerce' will convert any invalid date formats to NaT (Not a Time) instead of raising an error
         errors='coerce'
         ) 
     print(loan_data[['earliest_cr_line', 'earliest_cr_line_date']])  # Display the original and converted columns   
 
-    #
+    # create a loop where we iterate through each column in the DataFrame 
+    # and print the column name, data type, and number of missing values
+    for column in loan_data.columns:
+        # f"column: {column}" is a formatted string that will print 
+        # the name of the current column being iterated over
+        print(f"Column: {column}") 
+
+        # f"loan_data[column].dtype" will print the data type of the current column
+        print(f"Data Type: {loan_data[column].dtype}")
+
+        # f"loan_data[column].isnull().sum()" will print the number of 
+        # missing values in the current column     
+        print(f"Missing Values: {loan_data[column].isnull().sum()}")
+        print("-" * 40)  # Print a separator line
 
 # Call the function to execute the practice commands 
 if __name__ == "__main__":
