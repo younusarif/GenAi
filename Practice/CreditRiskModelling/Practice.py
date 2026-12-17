@@ -9,3 +9,6 @@ from LoanRajat import loan_data
 
 # loan_data.info()  
 
+
+
+

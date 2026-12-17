@@ -95,6 +95,22 @@ def my_practice_commands():
         print(f"Missing Values: {loan_data[column].isnull().sum()}")
         print("-" * 40)  # Print a separator line
 
+
+    # find dulicate rows in the DataFrame based on all columns
+    print(loan_data.duplicated())
+
+    # Find duplicate rows in the DataFrame based on all columns & 
+    # store them in a new DataFrame called duplicate_rows
+    duplicate_rows = loan_data[loan_data.duplicated()]
+    print(duplicate_rows)
+
+
+    # Remove duplicate rows from the DataFrame &
+    # Store the result back in the original DataFrame 
+    # using the inplace parameter   
+    loan_data.drop_duplicates(inplace=True) 
+
+
 # Call the function to execute the practice commands 
 if __name__ == "__main__":
     my_practice_commands()  
