@@ -12,27 +12,32 @@ filepath = (
 RawDataFrame = pd.read_csv(filepath)
 
 # to get the information about the dataframe
-RawDataFrame.info() 
+# RawDataFrame.info() 
 
 # Create the mapped series and add it directly as a new column
-DataFrame['Payment_Type'] = DataFrame['payment_method'].map(
+RawDataFrame['Payment_Type'] = RawDataFrame['payment_method'].map(
     {'Card': 'Digital', 
     'Wallet': 'Digital', 
     'COD': 'Cash'}
     ) 
 
 # Verify unique values in the new column
-print(DataFrame['Payment_Type'].unique())
+print(RawDataFrame['Payment_Type'].unique())
+
+#count the total digital and cash payment types
+payment_type_counts = RawDataFrame['Payment_Type'].value_counts()
+# print(payment_type_counts) 
+
 
 # print the Payment_type and payment_method columns side by side to verify the mapping
 print(
     pd.DataFrame(
-        {'Payment_Type': DataFrame['Payment_Type'], 
-        'payment_method': DataFrame['payment_method']}
+        {'Payment_Type': RawDataFrame['Payment_Type'], 
+        'payment_method': RawDataFrame['payment_method']}
         )
     )
 # using size and groupby to get the number of payment types
-payment_type_counts = DataFrame.groupby("Payment_Type").size()
+payment_type_counts = RawDataFrame.groupby("Payment_Type").size()
 print(payment_type_counts)
 
 # using apply to create a new column based on conditions
